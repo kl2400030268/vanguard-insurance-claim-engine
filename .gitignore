@@ -1,0 +1,27 @@
+# Maven and Java build output
+**/target/
+**/build/
+**/out/
+*.class
+*.log
+
+# IDE and operating-system files
+.idea/
+.vscode/
+**/.idea/
+**/.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-secrets.properties
+**/secrets*.properties
+*.pem
+*.key
+*.p12
+*.jks
