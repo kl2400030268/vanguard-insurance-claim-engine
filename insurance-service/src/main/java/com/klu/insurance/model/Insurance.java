@@ -2,20 +2,33 @@ package com.klu.insurance.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 public class Insurance {
 
     @Id
+    @NotNull
+    @Positive
     private Long id;
 
+    @NotBlank
     private String policyNumber;
+    @NotBlank
     private String customerName;
+    @NotBlank
     private String insuranceType;
-    private double premium;
+    @NotNull @Positive
+    private Double premium;
+    @NotBlank
     private String status;
-    private double coverageLimit;
-    private double deductible;
+    @NotNull @Positive
+    private Double coverageLimit;
+    @NotNull @PositiveOrZero
+    private Double deductible;
 
     public Insurance() {
     }
@@ -62,11 +75,11 @@ public class Insurance {
         this.insuranceType = insuranceType;
     }
 
-    public double getPremium() {
+    public Double getPremium() {
         return premium;
     }
 
-    public void setPremium(double premium) {
+    public void setPremium(Double premium) {
         this.premium = premium;
     }
 
@@ -78,19 +91,19 @@ public class Insurance {
         this.status = status;
     }
 
-    public double getCoverageLimit() {
+    public Double getCoverageLimit() {
         return coverageLimit;
     }
 
-    public void setCoverageLimit(double coverageLimit) {
+    public void setCoverageLimit(Double coverageLimit) {
         this.coverageLimit = coverageLimit;
     }
 
-    public double getDeductible() {
+    public Double getDeductible() {
         return deductible;
     }
 
-    public void setDeductible(double deductible) {
+    public void setDeductible(Double deductible) {
         this.deductible = deductible;
     }
 }

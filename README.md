@@ -26,3 +26,18 @@ The repository deliberately contains no database password, JWT signing key, or l
 Start MySQL, then start the services in separate terminals in this order: Eureka, Auth, Insurance, Claim, Settlement, API Gateway. Open the Eureka dashboard at `http://localhost:8761/` and the frontend at `http://localhost:8000/`.
 
 Each service folder has its own Maven project and `pom.xml`.
+
+## Azure Container Apps deployment
+
+Each service has its own Java 21 runtime `Dockerfile`. Package a service before building its image because the Dockerfile copies the JAR from that service's `target/` directory:
+
+```powershell
+.\mvnw.cmd clean package -DskipTests
+docker build -t vanguardmutualacr2026.azurecr.io/<service-image>:v1 .
+```
+
+Build from each service directory. Deploy Eureka and the business services with internal ingress, then expose the API Gateway as the public entry point. Set `EUREKA_SERVER_URL` and the app-specific `EUREKA_INSTANCE_HOSTNAME` for each Eureka client to reachable Container Apps internal addresses.
+
+Configure runtime secrets through Azure secret references, not this repository. Use the same `VANGUARD_JWT_SECRET` for Auth, Insurance, Claim, Settlement, and Gateway. Keep the separate `VANGUARD_SERVICE_JWT_SECRET` shared only by Claim and Settlement. Set `VANGUARD_AUTH_USERNAME` and `VANGUARD_AUTH_PASSWORD` for Auth. Set `INSURANCE_DB_URL`, `INSURANCE_DB_USERNAME`, and `INSURANCE_DB_PASSWORD` for Insurance Service.
+
+Claim and Settlement currently use in-memory H2 databases; their records are lost when their containers restart. Use persistent database storage before relying on those records across deployments.

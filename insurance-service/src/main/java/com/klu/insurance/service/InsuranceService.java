@@ -47,7 +47,9 @@ public class InsuranceService {
         return null;
     }
 
-    public void deleteInsurance(Long id) {
+    public boolean deleteInsurance(Long id) {
+        if (!insuranceRepository.existsById(id)) return false;
         insuranceRepository.deleteById(id);
+        return true;
     }
 }

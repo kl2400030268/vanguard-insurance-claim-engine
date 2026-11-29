@@ -25,3 +25,13 @@ Thumbs.db
 *.key
 *.p12
 *.jks
+/.metadata/
+.classpath
+.project
+**/.settings/
+
+# Local Azure CLI credentials and publish profiles
+.azure/
+azureProfile.json
+*.publishsettings
+*.azurePubxml

@@ -4,14 +4,23 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 public class Settlement {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotNull @Positive
+    @Column(name = "claim_id", nullable = false, unique = true)
     private Long claimId;
+    @Positive
     private double claimAmount;
+    @PositiveOrZero
     private double deductible;
+    @Positive
     private double coverageLimit;
     private double payoutAmount;
     private String status;

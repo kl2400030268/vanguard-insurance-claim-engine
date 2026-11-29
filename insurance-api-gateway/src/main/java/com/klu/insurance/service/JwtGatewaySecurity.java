@@ -48,7 +48,8 @@ public class JwtGatewaySecurity {
                         .requestMatchers("/", "/index.html", "/app.js", "/styles.css").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers("/auth/**").permitAll()
-                        .requestMatchers("/insurance/**", "/claims/**", "/settlements/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/settlements", "/settlements/**").denyAll()
+                        .requestMatchers("/insurance/**", "/claims/**", "/settlements/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated());
         return http.build();
     }

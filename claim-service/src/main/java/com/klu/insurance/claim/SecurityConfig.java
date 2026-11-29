@@ -25,7 +25,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable()).sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(org.springframework.http.HttpStatus.UNAUTHORIZED)))
             .addFilterBefore(new JwtFilter(jwtService), org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class)
-            .authorizeHttpRequests(a -> a.anyRequest().authenticated());
+            .authorizeHttpRequests(a -> a.anyRequest().hasRole("CUSTOMER"));
         return http.build();
     }
     static class JwtFilter extends OncePerRequestFilter {
@@ -35,8 +35,10 @@ public class SecurityConfig {
             String header = request.getHeader("Authorization");
             if (header != null && header.startsWith("Bearer ")) {
                 try {
-                    String username = jwtService.username(header.substring(7));
-                    var auth = new UsernamePasswordAuthenticationToken(username, null, java.util.List.of(new SimpleGrantedAuthority("ROLE_CUSTOMER")));
+                    String token = header.substring(7);
+                    String username = jwtService.username(token);
+                    String role = jwtService.role(token);
+                    var auth = new UsernamePasswordAuthenticationToken(username, null, java.util.List.of(new SimpleGrantedAuthority("ROLE_" + role)));
                     SecurityContextHolder.getContext().setAuthentication(auth);
                 } catch (RuntimeException ignored) { }
             }

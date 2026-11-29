@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
 
 import com.klu.insurance.model.Insurance;
 import com.klu.insurance.service.InsuranceService;
@@ -30,8 +33,9 @@ public class InsuranceController {
     }
 
     @GetMapping("/{id}")
-    public Insurance getInsuranceById(@PathVariable Long id) {
-        return insuranceService.getInsuranceById(id);
+    public ResponseEntity<Insurance> getInsuranceById(@PathVariable Long id) {
+        Insurance policy = insuranceService.getInsuranceById(id);
+        return policy == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(policy);
     }
 
     @GetMapping("/{id}/coverage")
@@ -49,19 +53,21 @@ public class InsuranceController {
     }
 
     @PostMapping
-    public Insurance saveInsurance(@RequestBody Insurance insurance) {
-        return insuranceService.saveInsurance(insurance);
+    public ResponseEntity<Insurance> saveInsurance(@Valid @RequestBody Insurance insurance) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(insuranceService.saveInsurance(insurance));
     }
 
     @PutMapping("/{id}")
-    public Insurance updateInsurance(
+    public ResponseEntity<Insurance> updateInsurance(
             @PathVariable Long id,
-            @RequestBody Insurance insurance) {
-        return insuranceService.updateInsurance(id, insurance);
+            @Valid @RequestBody Insurance insurance) {
+        Insurance updated = insuranceService.updateInsurance(id, insurance);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteInsurance(@PathVariable Long id) {
-        insuranceService.deleteInsurance(id);
+    public ResponseEntity<Void> deleteInsurance(@PathVariable Long id) {
+        if (!insuranceService.deleteInsurance(id)) return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
     }
 }
